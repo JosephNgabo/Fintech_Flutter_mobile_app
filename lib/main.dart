@@ -1,22 +1,30 @@
 import 'package:flutter/material.dart';
-import 'screens/home_screen.dart'; // Import our new screen
+
+import 'features/presentation/login_screen.dart';
+import 'features/presentation/dashboard_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const BankingApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class BankingApp extends StatelessWidget {
+  const BankingApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'FinTech Bank',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+        useMaterial3: true,
       ),
-      home: const HomeScreen(title: 'Flutter Demo Home Page'),
+      // For now we start at login; later we’ll decide based on auth state.
+      initialRoute: LoginScreen.routeName,
+      routes: {
+        LoginScreen.routeName: (context) => const LoginScreen(),
+        DashboardScreen.routeName: (context) => const DashboardScreen(),
+      },
     );
   }
 }
