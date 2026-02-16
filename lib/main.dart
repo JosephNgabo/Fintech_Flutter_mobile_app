@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'features/presentation/splash_screen.dart';
 import 'features/presentation/login_screen.dart';
 import 'features/presentation/dashboard_screen.dart';
 
@@ -19,9 +20,9 @@ class BankingApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
         useMaterial3: true,
       ),
-      // For now we start at login; later we’ll decide based on auth state.
-      initialRoute: LoginScreen.routeName,
+      initialRoute: SplashScreen.routeName,
       routes: {
+        SplashScreen.routeName: (context) => const SplashScreen(),
         LoginScreen.routeName: (context) => const LoginScreen(),
         DashboardScreen.routeName: (context) => const DashboardScreen(),
       },
